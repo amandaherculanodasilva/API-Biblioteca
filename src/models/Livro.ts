@@ -1,5 +1,4 @@
 import { Schema, model } from "mongoose";
-
 export interface ILivro {
   titulo: string;
   autor: string;
@@ -10,7 +9,6 @@ export interface ILivro {
   categoria: string;
   status: string;
 }
-
 const livroSchema = new Schema<ILivro>({
   titulo: String,
   autor: String,
@@ -21,5 +19,4 @@ const livroSchema = new Schema<ILivro>({
   categoria: String,
   status: String
 });
-
 export const Livro = model<ILivro>("Livro", livroSchema);

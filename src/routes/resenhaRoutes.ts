@@ -1,6 +1,5 @@
 import { Router } from "express";
 import * as resenhaController from "../controllers/resenhaController";
-
 const router = Router();
 router.get("/", resenhaController.recuperarTodos);
 router.post("/", resenhaController.cadastrar);

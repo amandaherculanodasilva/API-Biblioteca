@@ -1,5 +1,4 @@
 import { ILivro } from "../models/Livro";
-
 export const livros: ILivro[] = [
   {
     "titulo": "Dom Casmurro",

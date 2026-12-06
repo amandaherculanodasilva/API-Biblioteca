@@ -1,22 +1,17 @@
 import { Livro, ILivro } from "../models/Livro";
-
 export function recuperarTodos(categoria?: string) {
   const filtro = categoria ? { categoria } : {};
   return Livro.find(filtro);
 }
-
 export function recuperarPorId(id: string) {
   return Livro.findById(id);
 }
-
 export function cadastrar(dados: ILivro) {
   return Livro.create(dados);
 }
-
 export function removerPorId(id: string) {
   return Livro.findByIdAndDelete(id);
 }
-
 export function atualizarPorId(id: string, dados: ILivro) {
-  return Livro.findByIdAndUpdate(id, dados, { new: true, runValidators: true });
+  return Livro.findByIdAndUpdate(id, dados);
 }
