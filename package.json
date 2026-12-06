@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "tsx src/server.ts",
     "start": "tsx src/server.ts",
-    "dados": "tsx src/inserirLivros.ts"
+    "dados": "tsx src/inserirLivros.ts",
+    "resenhas": "tsx src/inserirResenhas.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

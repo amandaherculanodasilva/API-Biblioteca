@@ -1,15 +1,8 @@
-# API Biblioteca
-
-Node.js, TypeScript, Express e MongoDB.
-
-1. `npm install`
-2. `cp .env.example .env`
-3. Preencha MONGODB_URI no .env com a conexão do seu MongoDB Atlas.
-4. `npm run dados` (uma vez, para cadastrar os 11 livros originais).
-5. `npm start`
-
-GET http://localhost:3000/livros lista os livros. GET /livros/:id consulta; POST /livros cadastra; PUT /livros/:id atualiza; DELETE /livros/:id exclui. GET /livros?categoria=Romance filtra. Use o _id retornado pelo MongoDB. POST e PUT recebem JSON com titulo, autor, descricao, categoria, paginas, avaliacao, status e imagem. Exemplo completo em livros.json.
-
-Para publicar no Render: envie o código ao GitHub, crie um Web Service, configure Build Command `npm install --include=dev`, Start Command `npm start` e MONGODB_URI nas variáveis de ambiente. Não publique o .env. Depois substitua a URL no mobile pela URL real do serviço seguida de /livros.
-
-As três capas locais são identificadas pelo nome do arquivo; o mobile mantém os arquivos originais. O middleware de cabeçalhos CORS permite o Expo Web acessar a API.
+# API Biblioteca — livros e resenhas
+1. Abra esta pasta no VS Code. Copie o .env original por cima do .env vazio deste ZIP (mesma URI e banco). Não publique o .env.
+2. npm install
+3. npm start
+4. Abra http://localhost:3000/livros e http://localhost:3000/resenhas. Ambos devem retornar arrays JSON.
+5. Se livros retornar [] e você confirmou que está no banco correto, use npm run dados somente se quiser inserir os livros iniciais ausentes. Não é necessário em um banco já preenchido.
+Render existente: https://api-biblioteca-u57c.onrender.com — publique na mesma pasta Git original, preservando .git e .env. Build: npm install --include=dev; Start: npm start. Preserve MONGODB_URI no Render.
+Rotas livros: GET /livros, GET /livros/:id, POST /livros, PUT /livros/:id, DELETE /livros/:id. Resenhas: GET /resenhas, POST /resenhas, PUT /resenhas/:id.

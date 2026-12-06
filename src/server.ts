@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import { conectarBanco } from "./config/database";
 import livroRoutes from "./routes/livroRoutes";
+import resenhaRoutes from "./routes/resenhaRoutes";
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/livros", livroRoutes);
+app.use("/resenhas", resenhaRoutes);
 
 async function iniciarServidor() {
   try {
