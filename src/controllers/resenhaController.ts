@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { IResenha } from "../models/Resenha";
 import * as resenhaService from "../services/resenhaService";
 
 export async function recuperarTodos(req: Request, res: Response) {
@@ -38,11 +39,23 @@ export async function atualizarPorId(req: Request, res: Response) {
         return res.status(400).json({ mensagem: "Não foi possível atualizar a resenha." });
     }
 }
-function dadosValidos(dados: any) {
-    return dados && typeof dados.livro === "string" && dados.livro.trim() !== "" &&
-        typeof dados.texto === "string" && dados.texto.trim() !== "" &&
-        typeof dados.hashtag === "string" && dados.hashtag.trim() !== "" &&
-        typeof dados.curtidas === "number" && dados.curtidas >= 0 && dados.curtidas % 1 === 0;
+function dadosValidos(dados: IResenha) {
+    if (!dados) {
+        return false;
+    }
+    if (String(dados.livro) !== dados.livro || dados.livro.trim() === "") {
+        return false;
+    }
+    if (String(dados.texto) !== dados.texto || dados.texto.trim() === "") {
+        return false;
+    }
+    if (String(dados.hashtag) !== dados.hashtag || dados.hashtag.trim() === "") {
+        return false;
+    }
+    if (Number(dados.curtidas) !== dados.curtidas || dados.curtidas < 0 || dados.curtidas % 1 !== 0) {
+        return false;
+    }
+    return true;
 }
 
 export async function recuperarPorId(req: Request, res: Response) {
