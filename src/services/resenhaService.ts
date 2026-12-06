@@ -1,16 +1,21 @@
 import { Resenha, IResenha } from "../models/Resenha";
+
 export function recuperarTodos() {
-  return Resenha.find();
+    return Resenha.find();
 }
+
 export function cadastrar(dados: IResenha) {
-  return Resenha.create(dados);
+    return Resenha.create(dados);
 }
+
 export function atualizarPorId(id: string, dados: IResenha) {
-  return Resenha.findByIdAndUpdate(id, dados);
+    return Resenha.findByIdAndUpdate(id, dados);
 }
+
 export function recuperarPorId(id: string) {
-  return Resenha.findById(id);
+    return Resenha.findById(id);
 }
+
 export function removerPorId(id: string) {
-  return Resenha.findByIdAndDelete(id);
+    return Resenha.findByIdAndDelete(id);
 }
