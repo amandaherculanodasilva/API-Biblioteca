@@ -1,9 +1,10 @@
-import "dotenv/config";
-import mongoose from "mongoose";
-import { conectarBanco } from "./config/database";
-import { cadastrar, recuperarTodos } from "./services/resenhaService";
+import dotenv from "dotenv";
+import { IResenha } from "./models/Resenha";
+
+dotenv.config();
+const URL = `http://localhost:${process.env.PORT || 3000}/resenhas`;
+
 async function inserirResenhas() {
-    await conectarBanco();
     const exemplos = [
         {
             livro: "Dom Casmurro",
@@ -18,13 +19,37 @@ async function inserirResenhas() {
             curtidas: 5
         }
     ];
-    const existentes = await recuperarTodos();
-    for (const exemplo of exemplos) {
-        if (!existentes.find(item => item.livro === exemplo.livro && item.texto === exemplo.texto)) {
-            await cadastrar(exemplo);
+    try {
+        const resposta = await fetch(URL);
+        if (!resposta.ok) {
+            console.log("Não foi possível consultar os registros.");
+            return;
         }
+        const existentes: IResenha[] = await resposta.json();
+        exemplos.map(async (resenha) => {
+            if (!existentes.find((item) => item.livro === resenha.livro && item.texto === resenha.texto)) {
+                try {
+                    const resultado = await fetch(URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(resenha)
+                    });
+                    if (resultado.ok) {
+                        console.log("Resenha cadastrado(a).");
+                    }
+                    else {
+                        console.log("Não foi possível cadastrar o registro.");
+                    }
+                }
+                catch (erro) {
+                    console.log("Erro ao cadastrar:", erro);
+                }
+            }
+        });
     }
-    console.log("Resenhas iniciais conferidas.");
-    await mongoose.disconnect();
+    catch (erro) {
+        console.log("Inicie a API local antes de inserir os dados.", erro);
+    }
 }
+
 inserirResenhas();

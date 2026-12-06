@@ -52,7 +52,7 @@ function dadosValidos(dados: IResenha) {
     if (String(dados.hashtag) !== dados.hashtag || dados.hashtag.trim() === "") {
         return false;
     }
-    if (Number(dados.curtidas) !== dados.curtidas || dados.curtidas < 0 || dados.curtidas % 1 !== 0) {
+    if (Number(dados.curtidas) !== dados.curtidas || dados.curtidas < 0 || String(dados.curtidas).includes(".") || String(dados.curtidas).includes("e-") || String(dados.curtidas) === "Infinity") {
         return false;
     }
     return true;

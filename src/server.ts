@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { conectarBanco } from "./config/database";
 import livroRoutes from "./routes/livroRoutes";
 import resenhaRoutes from "./routes/resenhaRoutes";
+
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,6 +13,7 @@ app.use(express.json());
 app.get("/", (req, res) => {
     res.send("API Biblioteca funcionando!");
 });
+
 app.use("/livros", livroRoutes);
 app.use("/resenhas", resenhaRoutes);
 async function iniciarServidor() {

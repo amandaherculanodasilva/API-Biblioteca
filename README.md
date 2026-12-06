@@ -1,8 +1,16 @@
 # API Biblioteca — livros e resenhas
-1. Abra esta pasta no VS Code. Copie o .env original por cima do .env vazio deste ZIP (mesma URI e banco). Não publique o .env.
-2. npm install
-3. npm start
-4. Abra http://localhost:3000/livros e http://localhost:3000/resenhas. Ambos devem retornar arrays JSON.
-5. Se livros retornar [] e você confirmou que está no banco correto, use npm run dados somente se quiser inserir os livros iniciais ausentes. Não é necessário em um banco já preenchido.
-Render existente: https://api-biblioteca-u57c.onrender.com — publique na mesma pasta Git original, preservando .git e .env. Build: npm install --include=dev; Start: npm start. Preserve MONGODB_URI no Render.
-Rotas livros: GET /livros, GET /livros/:id, POST /livros, PUT /livros/:id, DELETE /livros/:id. Resenhas: GET /resenhas, GET /resenhas/:id, POST /resenhas, PUT /resenhas/:id, DELETE /resenhas/:id.
+
+1. Abra a pasta no VS Code e crie o arquivo `.env` a partir de `.env.example`. Informe a URI do seu MongoDB Atlas. Não publique o `.env`.
+2. Execute `npm install`.
+3. Execute `npm start`.
+4. Consulte `http://localhost:3000/livros` e `http://localhost:3000/resenhas`.
+
+Se precisar cadastrar dados iniciais, mantenha a API local rodando e, em outro terminal, execute `npm run dados` ou `npm run resenhas`. Os scripts consultam a API e cadastram somente registros ausentes. Não execute se o banco já estiver preenchido.
+
+GitHub: https://github.com/amandaherculanodasilva/API-Biblioteca
+
+Render: https://api-biblioteca-u57c.onrender.com
+
+Build: `npm install --include=dev`. Start: `npm start`. Preserve a variável `MONGODB_URI` no Render.
+
+Rotas: GET /; GET, POST /livros; GET, PUT, DELETE /livros/:id; GET, POST /resenhas; GET, PUT, DELETE /resenhas/:id.
